@@ -27,4 +27,44 @@ class GlassBubbleButtonTest {
         assertEquals(0f, resolveBubbleHighlightAlpha(isPressed = true, enabled = false))
         assertEquals(0f, resolveBubbleHighlightAlpha(isPressed = false, enabled = false))
     }
+
+    @Test
+    fun chipPressScaleRespectsEnabledAndMotionFlags() {
+        assertEquals(
+            AliaGlassTokens.CHIP_PRESS_SCALE,
+            resolveBubblePressScale(
+                isPressed = true,
+                enabled = true,
+                reduceMotion = false,
+                pressedScale = AliaGlassTokens.CHIP_PRESS_SCALE,
+            ),
+        )
+        assertEquals(
+            1f,
+            resolveBubblePressScale(
+                isPressed = false,
+                enabled = true,
+                reduceMotion = false,
+                pressedScale = AliaGlassTokens.CHIP_PRESS_SCALE,
+            ),
+        )
+        assertEquals(
+            1f,
+            resolveBubblePressScale(
+                isPressed = true,
+                enabled = false,
+                reduceMotion = false,
+                pressedScale = AliaGlassTokens.CHIP_PRESS_SCALE,
+            ),
+        )
+        assertEquals(
+            1f,
+            resolveBubblePressScale(
+                isPressed = true,
+                enabled = true,
+                reduceMotion = true,
+                pressedScale = AliaGlassTokens.CHIP_PRESS_SCALE,
+            ),
+        )
+    }
 }

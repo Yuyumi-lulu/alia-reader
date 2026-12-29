@@ -29,6 +29,7 @@ object AliaGlassTokens {
     const val DOWNSCALE = 0.5f
     const val VIBRANCY_SATURATION = 1.35f
     const val BUBBLE_PRESS_SCALE = 0.88f
+    const val CHIP_PRESS_SCALE = 0.94f
 
     fun glassTint(isLightSurface: Boolean): Color = if (isLightSurface) {
         Color(0xFFFAFAFC).copy(alpha = 0.72f)
