@@ -8,10 +8,10 @@
 
 A standalone UI remake of [Mihon](https://github.com/mihonapp/mihon) bringing Liquid Glass surfaces, progressive edge blur, a floating navigation dock with a stacked Continue Reading pill, redesigned grouped-card settings, and high refresh rate support — while preserving Mihon's reader core, extension/source compatibility, trackers, and backups.
 
-[![Latest Release](https://img.shields.io/github/v/release/Yuyumi-lulu/mihon?label=Release&labelColor=18181B&color=2563EB)](https://github.com/Yuyumi-lulu/mihon/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Yuyumi-lulu/mihon/total?label=Downloads&labelColor=18181B&color=0D1117&logo=github&logoColor=FFFFFF)](https://github.com/Yuyumi-lulu/mihon/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/Yuyumi-lulu/mihon/build-apk.yml?branch=main&label=Build&labelColor=18181B)](https://github.com/Yuyumi-lulu/mihon/actions/workflows/build-apk.yml)
-[![License: Apache-2.0](https://img.shields.io/github/license/Yuyumi-lulu/mihon?labelColor=18181B&color=0877d2)](./LICENSE)
+[![Latest Release](https://img.shields.io/github/v/release/Yuyumi-lulu/alia-reader?label=Release&labelColor=18181B&color=2563EB)](https://github.com/Yuyumi-lulu/alia-reader/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Yuyumi-lulu/alia-reader/total?label=Downloads&labelColor=18181B&color=0D1117&logo=github&logoColor=FFFFFF)](https://github.com/Yuyumi-lulu/alia-reader/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/Yuyumi-lulu/alia-reader/build-apk.yml?branch=main&label=Build&labelColor=18181B)](https://github.com/Yuyumi-lulu/alia-reader/actions/workflows/build-apk.yml)
+[![License: Apache-2.0](https://img.shields.io/github/license/Yuyumi-lulu/alia-reader?labelColor=18181B&color=0877d2)](./LICENSE)
 
 *Requires Android 8.0 (API 26) or higher. Full AGSL Liquid Glass refraction and masked progressive blur require Android 13+ (API 33+); hardware backdrop blur and cross-window blur require Android 12+ (API 31+). Clean translucent fallbacks are used on Android 11 and older or when blur is turned off.*
 
@@ -19,8 +19,8 @@ A standalone UI remake of [Mihon](https://github.com/mihonapp/mihon) bringing Li
 
 ## Download
 
-- **Release APKs:** [GitHub Releases](https://github.com/Yuyumi-lulu/mihon/releases) — provides the universal `Alia-v<version>.apk` plus `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64` ABI splits (current release: `v0.4.1`).
-- **Debug APKs:** Download the `alia-debug-apk` artifact from the latest [Build Alia APK](https://github.com/Yuyumi-lulu/mihon/actions/workflows/build-apk.yml) workflow run on `main`.
+- **Release APKs:** [GitHub Releases](https://github.com/Yuyumi-lulu/alia-reader/releases) — provides the universal `Alia-v<version>.apk` plus `arm64-v8a`, `armeabi-v7a`, `x86`, and `x86_64` ABI splits (current release: `v0.4.2`).
+- **Debug APKs:** Download the `alia-debug-apk` artifact from the latest [Build Alia APK](https://github.com/Yuyumi-lulu/alia-reader/actions/workflows/build-apk.yml) workflow run on `main`.
 
 ### Co-installability & Signing Notes
 
