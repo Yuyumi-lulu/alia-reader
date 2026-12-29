@@ -52,7 +52,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import tachiyomi.presentation.core.components.backdrop.Backdrop
 import tachiyomi.presentation.core.components.backdrop.BackdropEffectScope
@@ -152,8 +151,8 @@ fun FloatingTabPillBar(
                 offsetFraction = pagerState.currentPageOffsetFraction,
                 isScrolling = pagerState.isScrollInProgress,
             )
-        }.collectLatest { snapshot ->
-            if (dragControl.active) return@collectLatest
+        }.collect { snapshot ->
+            if (dragControl.active) return@collect
             val target = resolvePagerScrollOffsetPx(
                 currentPage = snapshot.page,
                 currentPageOffsetFraction = snapshot.offsetFraction,
@@ -164,7 +163,7 @@ fun FloatingTabPillBar(
                 offsetAnim.snapTo(target)
                 liftAnim.snapTo(0f)
                 hasInitializedOffset.value = true
-                return@collectLatest
+                return@collect
             }
             if (snapshot.isScrolling) {
                 val deltaPx = abs(offsetAnim.value - target)
