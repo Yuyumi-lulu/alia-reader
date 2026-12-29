@@ -126,6 +126,8 @@ class LiquidGlassBackdropState internal constructor(
 
 val LocalTopBarBackdrop = compositionLocalOf<LiquidGlassBackdropState?> { null }
 
+val LocalTopBarLayerBackdrop = compositionLocalOf<LayerBackdrop?> { null }
+
 @Composable
 fun rememberLiquidGlassBackdropState(): LiquidGlassBackdropState {
     val graphicsLayer = rememberGraphicsLayer()
@@ -208,8 +210,9 @@ fun Modifier.liquidGlassSurface(
     blurRadius: Dp = AliaGlassTokens.BlurRadius,
     tintColor: Color = AliaGlassTokens.glassTint(isLightSurface),
     elevation: Dp = 10.dp,
+    layerBackdrop: LayerBackdrop? = null,
+    borderColor: Color = AliaGlassTokens.rimBorderColor(isLightSurface),
 ): Modifier {
-    val borderColor = AliaGlassTokens.rimBorderColor(isLightSurface)
     val topHighlight = AliaGlassTokens.topHighlightColor(isLightSurface)
     val shadowColor = Color.Black.copy(alpha = 0.35f)
     val base = this
@@ -221,10 +224,11 @@ fun Modifier.liquidGlassSurface(
         )
         .clip(shape)
 
+    val hasLiveSource = backdropState != null || layerBackdrop != null
     val surfaceModifier = if (
         glassEnabled &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-        backdropState != null
+        hasLiveSource
     ) {
         val blurLayer = rememberGraphicsLayer()
         val effectCache = remember { VibrantBlurEffectCache() }
@@ -234,14 +238,38 @@ fun Modifier.liquidGlassSurface(
                 targetOffsetInRoot = coordinates.positionInRoot()
             }
             .drawBehind {
-                val drawn = drawVibrantBlurredBackdrop(
-                    blurLayer = blurLayer,
-                    effectCache = effectCache,
-                    backdropState = backdropState,
-                    targetOffsetInRoot = targetOffsetInRoot,
-                    blurRadiusPx = blurRadius.toPx(),
-                    progressiveMask = null,
-                )
+                val drawn = when {
+                    backdropState != null &&
+                        backdropState.isRecorded &&
+                        backdropState.graphicsLayer.size.width > 0 -> {
+                        drawVibrantBlurredLayer(
+                            blurLayer = blurLayer,
+                            effectCache = effectCache,
+                            source = backdropState.graphicsLayer,
+                            sourceOffsetInRoot = backdropState.sourceOffsetInRoot,
+                            targetOffsetInRoot = targetOffsetInRoot,
+                            blurRadiusPx = blurRadius.toPx(),
+                            progressiveMask = null,
+                        )
+                    }
+                    layerBackdrop != null -> {
+                        val coords = layerBackdrop.layerCoordinates?.takeIf { it.isAttached }
+                        if (coords != null && layerBackdrop.graphicsLayer.size.width > 0) {
+                            drawVibrantBlurredLayer(
+                                blurLayer = blurLayer,
+                                effectCache = effectCache,
+                                source = layerBackdrop.graphicsLayer,
+                                sourceOffsetInRoot = coords.positionInRoot(),
+                                targetOffsetInRoot = targetOffsetInRoot,
+                                blurRadiusPx = blurRadius.toPx(),
+                                progressiveMask = null,
+                            )
+                        } else {
+                            false
+                        }
+                    }
+                    else -> false
+                }
                 if (drawn) {
                     drawRect(color = tintColor)
                     drawRect(
@@ -805,11 +833,33 @@ private fun DrawScope.drawVibrantBlurredBackdrop(
     progressiveMask: Brush?,
     maskPaint: Paint? = null,
 ): Boolean {
-    val source = backdropState.graphicsLayer
+    if (!backdropState.isRecorded) return false
+    return drawVibrantBlurredLayer(
+        blurLayer = blurLayer,
+        effectCache = effectCache,
+        source = backdropState.graphicsLayer,
+        sourceOffsetInRoot = backdropState.sourceOffsetInRoot,
+        targetOffsetInRoot = targetOffsetInRoot,
+        blurRadiusPx = blurRadiusPx,
+        progressiveMask = progressiveMask,
+        maskPaint = maskPaint,
+    )
+}
+
+@RequiresApi(Build.VERSION_CODES.S)
+private fun DrawScope.drawVibrantBlurredLayer(
+    blurLayer: GraphicsLayer,
+    effectCache: VibrantBlurEffectCache,
+    source: GraphicsLayer,
+    sourceOffsetInRoot: Offset,
+    targetOffsetInRoot: Offset,
+    blurRadiusPx: Float,
+    progressiveMask: Brush?,
+    maskPaint: Paint? = null,
+): Boolean {
     val downscale = AliaGlassTokens.DOWNSCALE
     val scaledBlurPx = blurRadiusPx * downscale
     if (
-        !backdropState.isRecorded ||
         size.width < 1f ||
         size.height < 1f ||
         source.size.width <= 0 ||
@@ -826,7 +876,7 @@ private fun DrawScope.drawVibrantBlurredBackdrop(
         radiusPx = scaledBlurPx,
         saturation = AliaGlassTokens.VIBRANCY_SATURATION,
     )
-    val offset = backdropState.sourceOffsetInRoot - targetOffsetInRoot
+    val offset = sourceOffsetInRoot - targetOffsetInRoot
     blurLayer.record(size = scaledSize) {
         scale(scaleX = downscale, scaleY = downscale, pivot = Offset.Zero) {
             translate(left = offset.x, top = offset.y) {

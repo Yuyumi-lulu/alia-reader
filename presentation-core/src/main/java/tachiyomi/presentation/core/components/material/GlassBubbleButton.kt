@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import tachiyomi.presentation.core.components.backdrop.backdrops.LayerBackdrop
 import tachiyomi.presentation.core.theme.AliaGlassTokens
 import tachiyomi.presentation.core.theme.LocalLiquidGlassEnabled
 import tachiyomi.presentation.core.theme.LocalReduceMotion
@@ -53,6 +54,7 @@ fun GlassBubbleIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     backdropState: LiquidGlassBackdropState? = LocalTopBarBackdrop.current,
+    layerBackdrop: LayerBackdrop? = LocalTopBarLayerBackdrop.current,
     size: Dp = AliaGlassTokens.BubbleSize,
     nestedInGlass: Boolean = false,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
@@ -110,6 +112,7 @@ fun GlassBubbleIconButton(
                 fallbackColor = fallbackColor,
                 tintColor = AliaGlassTokens.bubbleGlassTint(isLightSurface),
                 elevation = if (glassEnabled && !nestedInGlass) AliaGlassTokens.BubbleElevation else 0.dp,
+                layerBackdrop = if (nestedInGlass) null else layerBackdrop,
             )
             .drawWithContent {
                 drawContent()

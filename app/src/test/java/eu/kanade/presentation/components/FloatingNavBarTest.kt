@@ -98,4 +98,76 @@ class FloatingNavBarTest {
         assertEquals(listOf(0.dp, 0.dp, 0.dp), resolveProgressiveBlurBandRadiiDp(0.dp))
         assertEquals(listOf(0.dp, 0.dp, 0.dp), resolveProgressiveBlurBandRadiiDp((-12).dp))
     }
+
+    @Test
+    fun pagerScrollOffsetTracksFractionAndClampsBounds() {
+        assertEquals(
+            0f,
+            resolvePagerScrollOffsetPx(
+                currentPage = 0,
+                currentPageOffsetFraction = 0.5f,
+                tabStepPx = 100f,
+                tabCount = 0,
+            ),
+        )
+        assertEquals(
+            0f,
+            resolvePagerScrollOffsetPx(
+                currentPage = 0,
+                currentPageOffsetFraction = 0.5f,
+                tabStepPx = 100f,
+                tabCount = 1,
+            ),
+        )
+        assertEquals(
+            0f,
+            resolvePagerScrollOffsetPx(
+                currentPage = 1,
+                currentPageOffsetFraction = 0.25f,
+                tabStepPx = 0f,
+                tabCount = 3,
+            ),
+        )
+
+        assertEquals(
+            75f,
+            resolvePagerScrollOffsetPx(
+                currentPage = 1,
+                currentPageOffsetFraction = -0.25f,
+                tabStepPx = 100f,
+                tabCount = 3,
+            ),
+            0.001f,
+        )
+        assertEquals(
+            150f,
+            resolvePagerScrollOffsetPx(
+                currentPage = 1,
+                currentPageOffsetFraction = 0.5f,
+                tabStepPx = 100f,
+                tabCount = 3,
+            ),
+            0.001f,
+        )
+        assertEquals(
+            0f,
+            resolvePagerScrollOffsetPx(
+                currentPage = 0,
+                currentPageOffsetFraction = -0.4f,
+                tabStepPx = 100f,
+                tabCount = 3,
+            ),
+            0.001f,
+        )
+        assertEquals(
+            200f,
+            resolvePagerScrollOffsetPx(
+                currentPage = 2,
+                currentPageOffsetFraction = 0.4f,
+                tabStepPx = 100f,
+                tabCount = 3,
+            ),
+            0.001f,
+        )
+    }
 }
